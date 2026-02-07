@@ -1,0 +1,37 @@
+MENTAL HEALTH API - DATABASE SCHEMA
+====================================
+
+┌─────────────────────────────────────┐
+│           USERS TABLE               │
+├─────────────────────────────────────┤
+│ id (PK)          INT AUTO_INCREMENT │
+│ full_name        VARCHAR(255)       │
+│ email            VARCHAR(255)       │
+│ created_at       TIMESTAMP          │
+└──────────────┬──────────────────────┘
+               │ (1:N)
+               │
+┌──────────────▼──────────────────────┐
+│      MOOD_ENTRIES TABLE             │
+├─────────────────────────────────────┤
+│ id (PK)          INT AUTO_INCREMENT │
+│ user_id (FK)     INT                │
+│ mood_text        TEXT               │
+│ category         VARCHAR(50)        │
+│ created_at       TIMESTAMP          │
+└──────────────┬──────────────────────┘
+               │ (1:N)
+               │
+┌──────────────▼──────────────────────┐
+│      AI_RESPONSES TABLE             │
+├─────────────────────────────────────┤
+│ id (PK)          INT AUTO_INCREMENT │
+│ mood_entry_id(FK)INT                │
+│ ai_message       TEXT               │
+│ created_at       TIMESTAMP          │
+└─────────────────────────────────────┘
+
+RELATIONSHIPS
+=============
+Users (1) ──► (N) Mood_Entries
+Mood_Entries (1) ──► (N) AI_Responses
